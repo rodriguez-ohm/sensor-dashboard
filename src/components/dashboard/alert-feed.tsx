@@ -1,5 +1,5 @@
+import { BellSlashIcon } from '@phosphor-icons/react'
 import { format } from 'date-fns'
-import { BellOff } from 'lucide-react'
 import { findDevice } from '@/domain/devices'
 import type { Alert } from '@/domain/schemas'
 import { alertDescription } from '@/lib/alerts'
@@ -10,7 +10,7 @@ export function AlertFeed({ alerts }: { alerts: Alert[] }) {
   if (alerts.length === 0) {
     return (
       <div className="text-muted-foreground flex flex-col items-center gap-2 py-8 text-sm">
-        <BellOff className="size-5" aria-hidden />
+        <BellSlashIcon weight="duotone" className="size-6" aria-hidden />
         Sin alertas recientes
       </div>
     )

@@ -18,7 +18,7 @@ Mientras se conecta el hardware real, los datos provienen de un simulador que re
 | Área           | Herramientas                                              |
 | -------------- | --------------------------------------------------------- |
 | Base           | React 19, TypeScript (strict), Vite 8                     |
-| UI             | Tailwind CSS 4, shadcn/ui (Radix), lucide-react           |
+| UI             | Tailwind CSS 4, shadcn/ui (Radix), Phosphor Icons         |
 | Estado y datos | Zustand (con `persist`), Zod, date-fns                    |
 | Gráficas       | Recharts                                                  |
 | Routing        | React Router (rutas con carga diferida)                   |

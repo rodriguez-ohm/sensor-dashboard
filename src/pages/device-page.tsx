@@ -2,18 +2,17 @@ import { formatDistanceStrict } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import { OnlineBadge } from '@/components/dashboard/online-badge'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { RealtimeChart } from '@/components/dashboard/realtime-chart'
 import { SeverityBadge } from '@/components/dashboard/severity-badge'
 import { TimeWindowSelect } from '@/components/dashboard/time-window-select'
-import { Badge } from '@/components/ui/badge'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { findDevice } from '@/domain/devices'
 import { formatMetric, METRIC_KEYS, METRICS } from '@/domain/metrics'
 import { computeStats, withinWindow } from '@/domain/stats'
 import { useNow } from '@/hooks/use-now'
 import { buildSeries } from '@/lib/series'
-import { cn } from '@/lib/utils'
 import { useSensorStore } from '@/store/sensor-store'
 import { NotFoundPage } from './not-found-page'
 
@@ -40,12 +39,7 @@ export function DevicePage() {
         description={
           <span className="flex flex-wrap items-center gap-2">
             {device.zone} · <span className="font-mono text-xs">{device.id}</span>
-            <Badge
-              variant="outline"
-              className={cn(status?.online ? 'text-success' : 'text-muted-foreground')}
-            >
-              {status?.online ? 'En línea' : 'Sin conexión'}
-            </Badge>
+            <OnlineBadge online={status?.online ?? false} />
             {lastSeen && (
               <span>
                 Última lectura hace{' '}

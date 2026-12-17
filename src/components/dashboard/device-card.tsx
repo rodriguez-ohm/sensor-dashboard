@@ -1,14 +1,14 @@
+import { CaretRightIcon } from '@phosphor-icons/react'
 import { formatDistanceStrict } from 'date-fns'
 import { es } from 'date-fns/locale'
-import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { METRIC_KEYS, METRICS, formatMetric } from '@/domain/metrics'
 import type { Device, Reading, Severity } from '@/domain/schemas'
 import { worst } from '@/domain/thresholds'
 import type { DeviceStatus } from '@/store/sensor-store'
 import { cn } from '@/lib/utils'
+import { OnlineBadge } from './online-badge'
 import { SeverityBadge } from './severity-badge'
 
 interface DeviceCardProps {
@@ -38,25 +38,13 @@ export function DeviceCard({ device, status, latest, severities, now }: DeviceCa
               {device.zone} · <span className="font-mono text-xs">{device.id}</span>
             </CardDescription>
           </div>
-          <ChevronRight
+          <CaretRightIcon
             className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
             aria-hidden
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge
-            variant="outline"
-            className={cn(status.online ? 'text-success' : 'text-muted-foreground')}
-          >
-            <span
-              className={cn(
-                'size-1.5 rounded-full',
-                status.online ? 'bg-success' : 'bg-muted-foreground',
-              )}
-              aria-hidden
-            />
-            {status.online ? 'En línea' : 'Sin conexión'}
-          </Badge>
+          <OnlineBadge online={status.online} />
           {status.online && <SeverityBadge severity={severity} />}
         </div>
       </CardHeader>

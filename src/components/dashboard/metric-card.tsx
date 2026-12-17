@@ -1,11 +1,18 @@
-import { Droplets, Minus, Thermometer, TrendingDown, TrendingUp, Zap } from 'lucide-react'
+import {
+  DropIcon,
+  LightningIcon,
+  MinusIcon,
+  ThermometerSimpleIcon,
+  TrendDownIcon,
+  TrendUpIcon,
+} from '@phosphor-icons/react'
 import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatMetric, METRICS, type MetricKey } from '@/domain/metrics'
 import type { Severity } from '@/domain/schemas'
 import { SeverityBadge } from './severity-badge'
 
-const ICONS = { temperature: Thermometer, humidity: Droplets, voltage: Zap }
+const ICONS = { temperature: ThermometerSimpleIcon, humidity: DropIcon, voltage: LightningIcon }
 
 interface MetricCardProps {
   metric: MetricKey
@@ -20,13 +27,13 @@ export function MetricCard({ metric, value, delta, severity, history }: MetricCa
   const Icon = ICONS[metric]
   const step = 10 ** -decimals
   const trend = delta === null || Math.abs(delta) < step ? 'flat' : delta > 0 ? 'up' : 'down'
-  const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus
+  const TrendIcon = trend === 'up' ? TrendUpIcon : trend === 'down' ? TrendDownIcon : MinusIcon
 
   return (
     <Card className="gap-2">
       <CardHeader>
         <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
-          <Icon className="size-4 shrink-0" aria-hidden />
+          <Icon weight="duotone" className="text-foreground size-5 shrink-0" aria-hidden />
           {label}
         </CardTitle>
         <CardAction>

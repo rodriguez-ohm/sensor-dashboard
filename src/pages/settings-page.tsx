@@ -1,4 +1,4 @@
-import { RotateCcw, Save } from 'lucide-react'
+import { ArrowCounterClockwiseIcon, FloppyDiskIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -129,10 +129,10 @@ export function SettingsPage() {
           </CardContent>
           <CardFooter className="flex justify-end gap-2 border-t">
             <Button type="button" variant="outline" onClick={onReset}>
-              <RotateCcw aria-hidden /> Restablecer
+              <ArrowCounterClockwiseIcon aria-hidden /> Restablecer
             </Button>
             <Button type="submit">
-              <Save aria-hidden /> Guardar
+              <FloppyDiskIcon aria-hidden /> Guardar
             </Button>
           </CardFooter>
         </Card>

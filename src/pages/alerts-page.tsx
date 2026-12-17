@@ -1,5 +1,5 @@
+import { CheckIcon, ChecksIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { format } from 'date-fns'
-import { Check, CheckCheck, Download, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { alertDescription } from '@/lib/alerts'
@@ -69,13 +69,13 @@ export function AlertsPage() {
         actions={
           <>
             <Button variant="outline" size="sm" onClick={exportCsv} disabled={!filtered.length}>
-              <Download aria-hidden /> Exportar CSV
+              <DownloadSimpleIcon aria-hidden /> Exportar CSV
             </Button>
             <Button variant="outline" size="sm" onClick={acknowledgeAll} disabled={!pending}>
-              <CheckCheck aria-hidden /> Reconocer todas
+              <ChecksIcon aria-hidden /> Reconocer todas
             </Button>
             <Button variant="ghost" size="sm" onClick={clearAlerts} disabled={!alerts.length}>
-              <Trash2 aria-hidden /> Vaciar
+              <TrashIcon aria-hidden /> Vaciar
             </Button>
           </>
         }
@@ -148,7 +148,7 @@ export function AlertsPage() {
                       <span className="text-muted-foreground text-xs">Reconocida</span>
                     ) : (
                       <Button variant="outline" size="xs" onClick={() => acknowledgeAlert(a.id)}>
-                        <Check aria-hidden /> Reconocer
+                        <CheckIcon aria-hidden /> Reconocer
                       </Button>
                     )}
                   </TableCell>

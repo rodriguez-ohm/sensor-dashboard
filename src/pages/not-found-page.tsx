@@ -1,11 +1,11 @@
-import { SearchX } from 'lucide-react'
+import { MapTrifoldIcon } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 
 export function NotFoundPage() {
   return (
     <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <SearchX className="text-muted-foreground size-10" aria-hidden />
+      <MapTrifoldIcon weight="duotone" className="text-muted-foreground size-10" aria-hidden />
       <div>
         <h1 className="text-2xl font-semibold">Página no encontrada</h1>
         <p className="text-muted-foreground mt-1 text-sm">

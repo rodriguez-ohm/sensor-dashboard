@@ -1,4 +1,4 @@
-import { Bell, Cpu, LayoutDashboard, Settings } from 'lucide-react'
+import { BellIcon, GearSixIcon, SquaresFourIcon, WrenchIcon } from '@phosphor-icons/react'
 import { NavLink } from 'react-router'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -20,7 +20,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col gap-6 p-4">
       <div className="flex items-center gap-2 px-2">
         <div className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-md">
-          <Cpu className="size-4" aria-hidden />
+          <WrenchIcon weight="duotone" className="size-5" aria-hidden />
         </div>
         <div className="leading-tight">
           <p className="font-semibold">Sensor Dashboard</p>
@@ -30,11 +30,11 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav aria-label="Principal" className="flex flex-col gap-1">
         <NavLink to="/" end className={linkClass} onClick={onNavigate}>
-          <LayoutDashboard className="size-4" aria-hidden />
+          <SquaresFourIcon className="size-4" aria-hidden />
           Resumen
         </NavLink>
         <NavLink to="/alertas" className={linkClass} onClick={onNavigate}>
-          <Bell className="size-4" aria-hidden />
+          <BellIcon className="size-4" aria-hidden />
           Alertas
           {pending > 0 && (
             <Badge variant="destructive" className="ml-auto tabular-nums">
@@ -44,7 +44,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           )}
         </NavLink>
         <NavLink to="/configuracion" className={linkClass} onClick={onNavigate}>
-          <Settings className="size-4" aria-hidden />
+          <GearSixIcon className="size-4" aria-hidden />
           Configuración
         </NavLink>
       </nav>
