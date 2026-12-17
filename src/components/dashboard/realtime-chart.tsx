@@ -61,7 +61,7 @@ export function RealtimeChart({
               axisLine={false}
               width={48}
               domain={['auto', 'auto']}
-              tickFormatter={(v: number) => v.toFixed(decimals > 1 ? 1 : 0)}
+              tickFormatter={(v: number) => v.toFixed(decimals)}
               unit={unit === '%' ? '%' : ''}
             />
             <Tooltip
