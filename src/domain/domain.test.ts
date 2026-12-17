@@ -40,12 +40,12 @@ describe('schemas', () => {
   })
 
   it('requires critical to be more extreme than warning', () => {
-    expect(thresholdSchema.safeParse({ direction: 'above', warning: 30, critical: 25 }).success).toBe(
-      false,
-    )
-    expect(thresholdSchema.safeParse({ direction: 'below', warning: 3.1, critical: 3 }).success).toBe(
-      true,
-    )
+    expect(
+      thresholdSchema.safeParse({ direction: 'above', warning: 30, critical: 25 }).success,
+    ).toBe(false)
+    expect(
+      thresholdSchema.safeParse({ direction: 'below', warning: 3.1, critical: 3 }).success,
+    ).toBe(true)
   })
 })
 

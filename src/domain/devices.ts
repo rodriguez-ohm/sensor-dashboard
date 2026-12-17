@@ -7,7 +7,12 @@ export const DEVICES: Device[] = [
   { id: 'esp32-almacen', name: 'Almacén de materiales', zone: 'Logística' },
 ]
 
-export const DEVICE_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)']
+export const DEVICE_COLORS = [
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+]
 
 export function deviceColor(deviceId: string): string {
   const index = DEVICES.findIndex((d) => d.id === deviceId)

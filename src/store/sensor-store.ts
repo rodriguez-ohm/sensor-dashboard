@@ -1,8 +1,10 @@
+import { z } from 'zod'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { DEVICES } from '@/domain/devices'
 import { METRIC_KEYS, type MetricKey } from '@/domain/metrics'
 import {
+  alertSchema,
   readingSchema,
   thresholdsSchema,
   type Alert,
@@ -58,6 +60,11 @@ const initialData = () => ({
   severities: Object.fromEntries(DEVICES.map((d) => [d.id, normalSeverities()])),
   alerts: [] as Alert[],
   rejected: 0,
+})
+
+const persistedSchema = z.object({
+  thresholds: thresholdsSchema,
+  alerts: z.array(alertSchema).max(MAX_ALERTS).catch([]),
 })
 
 let alertSeq = 0
@@ -158,12 +165,10 @@ export const useSensorStore = create<SensorState>()(
       name: 'sensor-dashboard:settings',
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ thresholds: s.thresholds }),
+      partialize: (s) => ({ thresholds: s.thresholds, alerts: s.alerts }),
       merge: (persisted, current) => {
-        const parsed = thresholdsSchema.safeParse(
-          (persisted as { thresholds?: unknown } | undefined)?.thresholds,
-        )
-        return parsed.success ? { ...current, thresholds: parsed.data } : current
+        const parsed = persistedSchema.safeParse(persisted)
+        return parsed.success ? { ...current, ...parsed.data } : current
       },
     },
   ),
