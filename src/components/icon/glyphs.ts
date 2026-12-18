@@ -28,8 +28,6 @@ export const GLYPHS = {
   reset: '\u{fb6d}',
   save: '\u{f56d}',
   map: '\u{f905}',
-  online: '\u{ff07}',
-  offline: '\u{ff06}',
   success: '\u{f3c5}',
   warning: '\u{fe35}',
   critical: '\u{f9cd}',

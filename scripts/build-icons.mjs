@@ -34,8 +34,6 @@ const ICONS = {
   reset: 'rotate-left',
   save: 'disk',
   map: 'map',
-  online: 'wifi',
-  offline: 'wifi-slash',
   success: 'check-circle',
   warning: 'triangle-warning',
   critical: 'octagon-exclamation',
