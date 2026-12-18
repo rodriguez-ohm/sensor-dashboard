@@ -37,7 +37,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <Icon name="bell" className="size-4" aria-hidden />
           Alertas
           {pending > 0 && (
-            <Badge variant="destructive" className="ml-auto tabular-nums">
+            <Badge className="bg-critical text-critical-foreground ml-auto tabular-nums">
               {pending}
               <span className="sr-only"> sin reconocer</span>
             </Badge>
@@ -63,10 +63,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
             >
               <span
-                className={cn(
-                  'size-2 rounded-full',
-                  online ? 'bg-success' : 'bg-muted-foreground/40',
-                )}
+                className={cn('size-2 rounded-full', online ? 'bg-ok' : 'bg-muted-foreground/40')}
                 aria-hidden
               />
               <span className="truncate">{device.name}</span>

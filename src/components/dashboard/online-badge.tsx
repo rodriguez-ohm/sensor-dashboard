@@ -1,10 +1,11 @@
 import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
 
 export function OnlineBadge({ online }: { online: boolean }) {
-  return (
-    <Badge variant="outline" className={cn(online ? 'text-success' : 'text-muted-foreground')}>
-      {online ? 'En línea' : 'Sin conexión'}
+  return online ? (
+    <Badge className="bg-ok text-ok-foreground">En línea</Badge>
+  ) : (
+    <Badge variant="outline" className="text-muted-foreground">
+      Sin conexión
     </Badge>
   )
 }

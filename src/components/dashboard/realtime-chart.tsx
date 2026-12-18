@@ -90,18 +90,18 @@ export function RealtimeChart({
               strokeDasharray="6 4"
               label={{
                 value: 'Advertencia',
-                fill: 'var(--warning)',
+                fill: 'var(--muted-foreground)',
                 fontSize: 11,
                 position: 'insideTopRight',
               }}
             />
             <ReferenceLine
               y={threshold.critical}
-              stroke="var(--destructive)"
+              stroke="var(--critical)"
               strokeDasharray="6 4"
               label={{
                 value: 'Crítico',
-                fill: 'var(--destructive)',
+                fill: 'var(--muted-foreground)',
                 fontSize: 11,
                 position: 'insideTopRight',
               }}

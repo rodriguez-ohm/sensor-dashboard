@@ -20,12 +20,12 @@ export function ConnectionIndicator() {
     >
       <span className="relative flex size-2" aria-hidden>
         {connection === 'connected' && !paused && (
-          <span className="bg-success absolute inline-flex size-full animate-ping rounded-full opacity-60" />
+          <span className="bg-ok absolute inline-flex size-full animate-ping rounded-full opacity-60" />
         )}
         <span
           className={cn(
             'relative inline-flex size-2 rounded-full',
-            connection === 'connected' && !paused && 'bg-success',
+            connection === 'connected' && !paused && 'bg-ok',
             connection === 'connecting' && 'bg-warning',
             (connection === 'disconnected' || paused) && 'bg-muted-foreground',
           )}

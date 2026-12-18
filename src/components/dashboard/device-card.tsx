@@ -57,8 +57,10 @@ export function DeviceCard({ device, status, latest, severities, now }: DeviceCa
               <dd
                 className={cn(
                   'tabular-nums',
-                  severities?.[key] === 'warning' && 'text-warning font-medium',
-                  severities?.[key] === 'critical' && 'text-destructive font-medium',
+                  severities?.[key] === 'warning' &&
+                    'decoration-warning font-semibold underline decoration-2 underline-offset-4',
+                  severities?.[key] === 'critical' &&
+                    'decoration-critical font-semibold underline decoration-2 underline-offset-4',
                 )}
               >
                 {latest ? formatMetric(key, latest[key]) : '—'}

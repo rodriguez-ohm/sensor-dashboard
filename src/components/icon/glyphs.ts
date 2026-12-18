@@ -11,9 +11,6 @@ export const GLYPHS = {
   sun: '\u{fd19}',
   moon: '\u{f978}',
   monitor: '\u{f4ce}',
-  temperature: '\u{fd8c}',
-  humidity: '\u{f7f7}',
-  voltage: '\u{f26c}',
   'trend-flat': '\u{f954}',
   'trend-up': '\u{f1a9}',
   'trend-down': '\u{f1a8}',
@@ -37,4 +34,4 @@ export const GLYPHS = {
   loading: '\u{fc92}',
 } as const
 
-export type IconName = keyof typeof GLYPHS
+export type GlyphName = keyof typeof GLYPHS
