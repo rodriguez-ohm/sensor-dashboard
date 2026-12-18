@@ -23,7 +23,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <Icon name="logo" className="size-5" aria-hidden />
         </div>
         <div className="leading-tight">
-          <p className="font-semibold">Sensor Dashboard</p>
+          <p className="font-heading text-base font-semibold">Sensor Dashboard</p>
           <p className="text-muted-foreground text-xs">Monitoreo IoT</p>
         </div>
       </div>
