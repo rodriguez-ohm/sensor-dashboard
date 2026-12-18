@@ -123,6 +123,34 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@font-face {
+  font-family: 'uicons-bold-rounded';
+  src: url('./assets/fonts/uicons-bold-rounded-subset.woff2') format('woff2');
+  font-display: block;
+}
+
+@layer components {
+  .uicon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    container-type: size;
+    user-select: none;
+  }
+  .uicon-glyph {
+    font-family: 'uicons-bold-rounded';
+    font-size: 100cqmin;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    speak: never;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

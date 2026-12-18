@@ -1,4 +1,4 @@
-import { ArrowCounterClockwiseIcon, FloppyDiskIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -129,10 +129,10 @@ export function SettingsPage() {
           </CardContent>
           <CardFooter className="flex justify-end gap-2 border-t">
             <Button type="button" variant="outline" onClick={onReset}>
-              <ArrowCounterClockwiseIcon aria-hidden /> Restablecer
+              <Icon name="reset" aria-hidden /> Restablecer
             </Button>
             <Button type="submit">
-              <FloppyDiskIcon aria-hidden /> Guardar
+              <Icon name="save" aria-hidden /> Guardar
             </Button>
           </CardFooter>
         </Card>

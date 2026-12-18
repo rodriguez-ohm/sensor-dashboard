@@ -1,4 +1,4 @@
-import { CheckCircleIcon, InfoIcon, SpinnerGapIcon, WarningIcon, WarningOctagonIcon } from "@phosphor-icons/react"
+import { Icon } from "@/components/icon/icon"
 import { useTheme } from "@/components/theme/theme-context"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
@@ -11,19 +11,19 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       icons={{
         success: (
-          <CheckCircleIcon className="size-4" />
+          <Icon name="success" className="size-4" />
         ),
         info: (
-          <InfoIcon className="size-4" />
+          <Icon name="info" className="size-4" />
         ),
         warning: (
-          <WarningIcon className="size-4" />
+          <Icon name="warning" className="size-4" />
         ),
         error: (
-          <WarningOctagonIcon className="size-4" />
+          <Icon name="critical" className="size-4" />
         ),
         loading: (
-          <SpinnerGapIcon className="size-4 animate-spin" />
+          <Icon name="loading" className="size-4 animate-spin" />
         ),
       }}
       style={

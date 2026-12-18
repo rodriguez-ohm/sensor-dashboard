@@ -1,4 +1,4 @@
-import { CheckIcon, ChecksIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { format } from 'date-fns'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -69,13 +69,13 @@ export function AlertsPage() {
         actions={
           <>
             <Button variant="outline" size="sm" onClick={exportCsv} disabled={!filtered.length}>
-              <DownloadSimpleIcon aria-hidden /> Exportar CSV
+              <Icon name="download" aria-hidden /> Exportar CSV
             </Button>
             <Button variant="outline" size="sm" onClick={acknowledgeAll} disabled={!pending}>
-              <ChecksIcon aria-hidden /> Reconocer todas
+              <Icon name="check-all" aria-hidden /> Reconocer todas
             </Button>
             <Button variant="ghost" size="sm" onClick={clearAlerts} disabled={!alerts.length}>
-              <TrashIcon aria-hidden /> Vaciar
+              <Icon name="trash" aria-hidden /> Vaciar
             </Button>
           </>
         }
@@ -148,7 +148,7 @@ export function AlertsPage() {
                       <span className="text-muted-foreground text-xs">Reconocida</span>
                     ) : (
                       <Button variant="outline" size="xs" onClick={() => acknowledgeAlert(a.id)}>
-                        <CheckIcon aria-hidden /> Reconocer
+                        <Icon name="check" aria-hidden /> Reconocer
                       </Button>
                     )}
                   </TableCell>

@@ -18,7 +18,7 @@ Mientras se conecta el hardware real, los datos provienen de un simulador que re
 | Área           | Herramientas                                              |
 | -------------- | --------------------------------------------------------- |
 | Base           | React 19, TypeScript (strict), Vite 8                     |
-| UI             | Tailwind CSS 4, shadcn/ui (Radix), Phosphor Icons         |
+| UI             | Tailwind CSS 4, shadcn/ui (Radix), Flaticon Uicons        |
 | Estado y datos | Zustand (con `persist`), Zod, date-fns                    |
 | Gráficas       | Recharts                                                  |
 | Routing        | React Router (rutas con carga diferida)                   |
@@ -42,6 +42,7 @@ src/
 - Cada lectura entra como `unknown` y se valida con Zod antes de llegar al store, igual que haría un payload real del ESP32. Las lecturas inválidas se descartan y se cuentan.
 - La fuente de datos está detrás de la interfaz `SensorSource` (`connect`, `subscribe`, `disconnect`). Para usar el hardware real basta con implementar, por ejemplo, un `MqttSource` y pasarlo a `useSensorSource`.
 - El store guarda hasta 15 minutos de lecturas por dispositivo (900 muestras a 1 Hz) y genera alertas solo cuando la severidad sube, para evitar duplicados.
+- Los iconos son una fuente reducida de Uicons (bold rounded) con solo los glifos que usa la app: 3,5 KB en lugar de unos 360 KB. `scripts/build-icons.mjs` la genera junto con un mapa de nombres tipado para el componente `<Icon name="…" />`.
 
 ## Desarrollo
 
@@ -52,9 +53,14 @@ npm test             # tests
 npm run lint         # ESLint
 npm run typecheck    # TypeScript
 npm run build        # build de producción
+npm run icons        # regenera la fuente de iconos y el favicon
 ```
 
 ## Próximos pasos
 
 - Conectar los nodos ESP32 reales mediante MQTT sobre WebSocket.
 - Publicar en Vercel.
+
+## Créditos
+
+Iconos: [Uicons by Flaticon](https://www.flaticon.com/uicons).

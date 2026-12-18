@@ -1,4 +1,4 @@
-import { BellSlashIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { format } from 'date-fns'
 import { findDevice } from '@/domain/devices'
 import type { Alert } from '@/domain/schemas'
@@ -10,7 +10,7 @@ export function AlertFeed({ alerts }: { alerts: Alert[] }) {
   if (alerts.length === 0) {
     return (
       <div className="text-muted-foreground flex flex-col items-center gap-2 py-8 text-sm">
-        <BellSlashIcon weight="duotone" className="size-6" aria-hidden />
+        <Icon name="bell-off" className="size-6" aria-hidden />
         Sin alertas recientes
       </div>
     )

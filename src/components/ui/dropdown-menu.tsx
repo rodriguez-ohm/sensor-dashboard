@@ -1,6 +1,6 @@
 "use client"
 
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react"
+import { Icon } from "@/components/icon/icon"
 import * as React from "react"
 import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
@@ -105,7 +105,7 @@ function DropdownMenuCheckboxItem({
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon
+          <Icon name="check"
           />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -148,7 +148,7 @@ function DropdownMenuRadioItem({
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon
+          <Icon name="check"
           />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -231,7 +231,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRightIcon className="ml-auto" />
+      <Icon name="chevron-right" className="ml-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }

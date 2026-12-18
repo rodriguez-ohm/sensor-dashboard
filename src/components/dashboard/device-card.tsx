@@ -1,4 +1,4 @@
-import { CaretRightIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { formatDistanceStrict } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { Link } from 'react-router'
@@ -38,7 +38,8 @@ export function DeviceCard({ device, status, latest, severities, now }: DeviceCa
               {device.zone} · <span className="font-mono text-xs">{device.id}</span>
             </CardDescription>
           </div>
-          <CaretRightIcon
+          <Icon
+            name="chevron-right"
             className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
             aria-hidden
           />

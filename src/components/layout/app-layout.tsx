@@ -1,4 +1,4 @@
-import { ListIcon, PauseIcon, PlayIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -37,7 +37,7 @@ export function AppLayout() {
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menú">
-                  <ListIcon className="size-4" />
+                  <Icon name="menu" className="size-4" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="bg-sidebar w-72 p-0">
@@ -49,7 +49,7 @@ export function AppLayout() {
             <ConnectionIndicator />
             <div className="ml-auto flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={togglePaused} aria-pressed={paused}>
-                {paused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
+                {paused ? <Icon name="play" aria-hidden /> : <Icon name="pause" aria-hidden />}
                 <span className="hidden sm:inline">{paused ? 'Reanudar' : 'Pausar'}</span>
                 <span className="sr-only sm:hidden">{paused ? 'Reanudar' : 'Pausar'} datos</span>
               </Button>

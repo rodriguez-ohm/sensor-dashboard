@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { AlertFeed } from '@/components/dashboard/alert-feed'
@@ -115,7 +115,7 @@ export function OverviewPage() {
             <CardAction>
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/alertas">
-                  Ver todas <ArrowRightIcon aria-hidden />
+                  Ver todas <Icon name="arrow-right" aria-hidden />
                 </Link>
               </Button>
             </CardAction>

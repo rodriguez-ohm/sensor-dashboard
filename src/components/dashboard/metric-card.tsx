@@ -1,18 +1,11 @@
-import {
-  DropIcon,
-  LightningIcon,
-  MinusIcon,
-  ThermometerSimpleIcon,
-  TrendDownIcon,
-  TrendUpIcon,
-} from '@phosphor-icons/react'
 import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts'
+import { Icon } from '@/components/icon/icon'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatMetric, METRICS, type MetricKey } from '@/domain/metrics'
 import type { Severity } from '@/domain/schemas'
 import { SeverityBadge } from './severity-badge'
 
-const ICONS = { temperature: ThermometerSimpleIcon, humidity: DropIcon, voltage: LightningIcon }
+const TREND_ICON = { up: 'trend-up', down: 'trend-down', flat: 'trend-flat' } as const
 
 interface MetricCardProps {
   metric: MetricKey
@@ -24,16 +17,14 @@ interface MetricCardProps {
 
 export function MetricCard({ metric, value, delta, severity, history }: MetricCardProps) {
   const { label, decimals, unit } = METRICS[metric]
-  const Icon = ICONS[metric]
   const step = 10 ** -decimals
   const trend = delta === null || Math.abs(delta) < step ? 'flat' : delta > 0 ? 'up' : 'down'
-  const TrendIcon = trend === 'up' ? TrendUpIcon : trend === 'down' ? TrendDownIcon : MinusIcon
 
   return (
     <Card className="gap-2">
       <CardHeader>
         <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
-          <Icon weight="duotone" className="text-foreground size-5 shrink-0" aria-hidden />
+          <Icon name={metric} className="text-foreground size-5" />
           {label}
         </CardTitle>
         <CardAction>
@@ -45,7 +36,7 @@ export function MetricCard({ metric, value, delta, severity, history }: MetricCa
           {value === null ? '—' : formatMetric(metric, value)}
         </p>
         <p className="text-muted-foreground flex items-center gap-1 text-xs">
-          <TrendIcon className="size-3.5 shrink-0" aria-hidden />
+          <Icon name={TREND_ICON[trend]} className="size-3.5" />
           {delta === null
             ? 'Media de la flota · calculando tendencia'
             : trend === 'flat'

@@ -1,4 +1,4 @@
-import { BellIcon, GearSixIcon, SquaresFourIcon, WrenchIcon } from '@phosphor-icons/react'
+import { Icon } from '@/components/icon/icon'
 import { NavLink } from 'react-router'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -20,7 +20,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col gap-6 p-4">
       <div className="flex items-center gap-2 px-2">
         <div className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-md">
-          <WrenchIcon weight="duotone" className="size-5" aria-hidden />
+          <Icon name="logo" className="size-5" aria-hidden />
         </div>
         <div className="leading-tight">
           <p className="font-semibold">Sensor Dashboard</p>
@@ -30,11 +30,11 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav aria-label="Principal" className="flex flex-col gap-1">
         <NavLink to="/" end className={linkClass} onClick={onNavigate}>
-          <SquaresFourIcon className="size-4" aria-hidden />
+          <Icon name="dashboard" className="size-4" aria-hidden />
           Resumen
         </NavLink>
         <NavLink to="/alertas" className={linkClass} onClick={onNavigate}>
-          <BellIcon className="size-4" aria-hidden />
+          <Icon name="bell" className="size-4" aria-hidden />
           Alertas
           {pending > 0 && (
             <Badge variant="destructive" className="ml-auto tabular-nums">
@@ -44,7 +44,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           )}
         </NavLink>
         <NavLink to="/configuracion" className={linkClass} onClick={onNavigate}>
-          <GearSixIcon className="size-4" aria-hidden />
+          <Icon name="settings" className="size-4" aria-hidden />
           Configuración
         </NavLink>
       </nav>
@@ -76,9 +76,19 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         })}
       </nav>
 
-      <p className="text-muted-foreground mt-auto px-3 text-xs">
-        Fuente de datos: simulador de nodos ESP32
-      </p>
+      <div className="text-muted-foreground mt-auto space-y-1 px-3 text-xs">
+        <p>Fuente de datos: simulador de nodos ESP32</p>
+        <p>
+          <a
+            href="https://www.flaticon.com/uicons"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-foreground underline underline-offset-2"
+          >
+            Uicons by Flaticon
+          </a>
+        </p>
+      </div>
     </div>
   )
 }
